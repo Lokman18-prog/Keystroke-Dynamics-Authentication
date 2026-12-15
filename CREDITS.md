@@ -21,4 +21,4 @@ The experiments use KeyRecs. Please consult the original record for attribution 
 - [KeyRecs dataset DOI](https://doi.org/10.5281/zenodo.7886743)
 - [Dataset article](https://doi.org/10.1016/j.dib.2023.109509)
 
-This repository contains portfolio documentation and links to the team implementation. Raw biometric recordings are not included.
+The Python modules in this portfolio are from the team project. The additional figures script was named RQ1_Code in the original repository and is named make_figures.py here. Raw biometric recordings are not included.
