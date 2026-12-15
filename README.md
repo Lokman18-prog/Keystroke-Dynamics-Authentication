@@ -4,53 +4,38 @@
 
 A USF Mobile Biometrics team project exploring how typing rhythms can help verify a user's identity. The experiments compare free-text transcription with fixed-text password entry and simulate changes of typist during a session.
 
-[Team source code and original project](https://github.com/SebastianDelam/BobileMiometrics)
-
-## Project guide
-
-- [Experiment design](docs/EXPERIMENTS.md) — data, models and simulated changes of typist.
-- [Results](docs/RESULTS.md) — validation and test metrics, figures and limitations.
-- [Credits and sources](CREDITS.md) — team contributions and dataset attribution.
-
 ## My contribution
 
-I worked on the Python implementation as part of the CAP 4103 Mobile Biometrics team at the University of South Florida in Fall 2026. The team repository also includes work and figures added by my teammates.
+I worked on the Python implementation as part of the CAP 4103 Mobile Biometrics team at the University of South Florida in Fall 2026. See [team credits](CREDITS.md) for all contributors and the original repository.
 
-## Results at a glance
-
-The recorded experiments used the same cohort of 98 users in both modes.
-
-| Mode | Test EER | Observation size |
-| --- | ---: | --- |
-| Free text | 21.96% | 20 observed key events |
-| Fixed text | 5.30% | 360 observed key events |
-
-The modes use different features, models and observation lengths. These exploratory results come from a within-session split. The fixed-text test result did not meet the initial target of below 5% EER. Session takeovers were simulated.
-
-![DET curve for fixed text from the team repository](https://raw.githubusercontent.com/SebastianDelam/BobileMiometrics/main/results/det_fixed.png)
-
-*Figure from the team repository.*
-
-## Source code map
-
-The implementation lives in the [team repository](https://github.com/SebastianDelam/BobileMiometrics).
+## Project structure
 
 | File | Purpose |
 | --- | --- |
-| [main.py](https://github.com/SebastianDelam/BobileMiometrics/blob/main/main.py) | Runs the experiments and saves outputs |
-| [data.py](https://github.com/SebastianDelam/BobileMiometrics/blob/main/data.py) | Loads free-text windows and writes tables |
-| [matching.py](https://github.com/SebastianDelam/BobileMiometrics/blob/main/matching.py) | Builds free-text features and matching scores |
-| [fixed_text.py](https://github.com/SebastianDelam/BobileMiometrics/blob/main/fixed_text.py) | Loads fixed-text features and trains models |
-| [performance.py](https://github.com/SebastianDelam/BobileMiometrics/blob/main/performance.py) | Computes metrics and plots curves |
-| [takeovers.py](https://github.com/SebastianDelam/BobileMiometrics/blob/main/takeovers.py) | Simulates changes of typist |
+| [main.py](main.py) | Runs the three research questions and saves results. |
+| [data.py](data.py) | Loads free-text windows and writes tables. |
+| [matching.py](matching.py) | Builds free-text features and matching scores. |
+| [fixed_text.py](fixed_text.py) | Loads fixed-text features and trains PCA/Naive Bayes models. |
+| [performance.py](performance.py) | Computes evaluation metrics and plots curves. |
+| [takeovers.py](takeovers.py) | Simulates changes of typist. |
+| [make_figures.py](make_figures.py) | Generates additional figures. Originally named RQ1_Code in the team repository. |
+| [requirements.txt](requirements.txt) | Lists Python dependencies. |
 
-## Run the team project
+## Run locally
 
-Open a terminal in a local copy of the team repository with Python 3 installed. The data directory must contain `free-text.csv` and `fixed-text.csv`.
+Install Python 3 and open a terminal in this repository. Obtain the KeyRecs dataset from the [official record](https://doi.org/10.5281/zenodo.7886743). The data files are not included here. Place free-text.csv and fixed-text.csv in a data directory, then run:
 
-```bash
+```powershell
 python -m pip install -r requirements.txt
-python main.py --data-dir . --output-dir results_local
+python main.py --data-dir "path/to/data" --output-dir results_local
+python make_figures.py --data-dir "path/to/data" --output-dir results_local
 ```
 
-See the [KeyRecs dataset record](https://doi.org/10.5281/zenodo.7886743) for data and attribution.
+## Results at a glance
+
+The recorded experiments used 98 users in both modes. Test EER was 21.96% for free text and 5.30% for fixed text. The modes used different features, models and observation lengths. These exploratory within-session results do not establish generalization to another session. Takeovers were simulated.
+
+- [Experiment design](docs/EXPERIMENTS.md)
+- [Results and limitations](docs/RESULTS.md)
+- [Team code and original results](https://github.com/SebastianDelam/BobileMiometrics)
+- [Team credits and dataset attribution](CREDITS.md)
