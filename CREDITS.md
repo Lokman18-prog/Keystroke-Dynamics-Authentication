@@ -2,11 +2,17 @@
 
 This portfolio page describes a group project for CAP 4103 Mobile Biometrics at the University of South Florida, Fall 2026.
 
-## Team project
+## Team
 
-I worked on the Python implementation. The team repository includes contributions from [Lokman18-prog](https://github.com/Lokman18-prog), [SebastianDelam](https://github.com/SebastianDelam) and [DannyPaunov](https://github.com/DannyPaunov). Teammates also added figures and documentation.
+- Danny Paunov
+- Ecson Cervantes
+- Issa Ben Yacoub
+- Phuc Truong
+- Sebastian Delamata
 
-The [BobileMiometrics repository](https://github.com/SebastianDelam/BobileMiometrics) contains the team code, plots and recorded results. The project uses an evaluator adapted from a course assignment.
+I worked on the Python implementation as part of the team. Individual responsibilities varied across code, figures and documentation.
+
+The [BobileMiometrics repository](https://github.com/SebastianDelam/BobileMiometrics), maintained by Sebastian Delamata, contains the team code, plots and recorded results. The project uses an evaluator adapted from a course assignment.
 
 ## Dataset
 
